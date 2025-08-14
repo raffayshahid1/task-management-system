@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: task-management-backend
+    env: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node server.js
+    envVars:
+      - key: NODE_VERSION
+        value: 18
+      - key: JWT_SECRET
+        sync: false
+      - key: DB_TYPE
+        value: mongodb
+      - key: MONGODB_URI
+        sync: false
